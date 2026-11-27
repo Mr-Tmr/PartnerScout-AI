@@ -322,6 +322,44 @@ with st.sidebar:
     if "selected_page" not in st.session_state:
         st.session_state.selected_page = "Overview"
 
+    st.markdown("""
+    <style>
+    [data-testid="stSidebar"] div.stButton > button {
+        width: 100%;
+        border: none !important;
+        border-radius: 8px !important;
+        background: transparent !important;
+        color: #d1d5db !important;
+        text-align: left !important;
+        font-size: 13px !important;
+        font-weight: 500 !important;
+        padding: 9px 12px !important;
+        margin: 2px 0 !important;
+        box-shadow: none !important;
+        transition: all 0.15s ease !important;
+    }
+
+    [data-testid="stSidebar"] div.stButton > button:hover {
+        background: #1f2937 !important;
+        color: #ffffff !important;
+        border: none !important;
+    }
+
+    [data-testid="stSidebar"] div.stButton > button:focus {
+        background: #1f2937 !important;
+        color: #ffffff !important;
+        border: none !important;
+        box-shadow: none !important;
+    }
+
+    [data-testid="stSidebar"] div.stButton > button p {
+        color: inherit !important;
+        font-size: 13px !important;
+        font-weight: 500 !important;
+    }
+    </style>
+    """, unsafe_allow_html=True)
+
     for item in menu_items:
         if st.button(
             item,
@@ -329,6 +367,7 @@ with st.sidebar:
             use_container_width=True
         ):
             st.session_state.selected_page = item
+            st.rerun()
 
     page = st.session_state.selected_page
 
