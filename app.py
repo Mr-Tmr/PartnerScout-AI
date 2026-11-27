@@ -333,7 +333,7 @@ with st.sidebar:
 
     [data-testid="stSidebar"] .nav-section {
         color: #6b7280;
-        font-size: 9px;
+        font-size: 10px;
         font-weight: 800;
         letter-spacing: 1px;
         margin: 18px 0 5px 4px;
@@ -350,16 +350,16 @@ with st.sidebar:
 
     [data-testid="stSidebar"] div.stButton > button {
         width: 100%;
-        min-height: 32px !important;
-        height: 32px !important;
+        min-height: 38px !important;
+        height: 38px !important;
         border: 0 !important;
         border-radius: 6px !important;
         background: transparent !important;
         color: #cbd5e1 !important;
         text-align: left !important;
-        padding: 5px 10px !important;
+        padding: 7px 11px !important;
         margin: 1px 0 !important;
-        font-size: 12px !important;
+        font-size: 14px !important;
         font-weight: 500 !important;
         box-shadow: none !important;
     }
@@ -378,7 +378,7 @@ with st.sidebar:
 
     [data-testid="stSidebar"] div.stButton > button p {
         color: inherit !important;
-        font-size: 12px !important;
+        font-size: 14px !important;
         font-weight: 500 !important;
         margin: 0 !important;
     }
