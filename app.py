@@ -306,22 +306,31 @@ with st.sidebar:
     </div>
     """, unsafe_allow_html=True)
 
-    page = st.radio(
-        "Navigation",
-        [
-            "Overview",
-            "Discovery",
-            "Opportunities",
-            "Pipeline",
-            "Prospects",
-            "Pitches",
-            "Human Review",
-            "Outreach",
-            "Agent Health",
-            "Settings"
-        ],
-        label_visibility="collapsed"
-    )
+    menu_items = [
+        "Overview",
+        "Discovery",
+        "Opportunities",
+        "Pipeline",
+        "Prospects",
+        "Pitches",
+        "Human Review",
+        "Outreach",
+        "Agent Health",
+        "Settings"
+    ]
+
+    if "selected_page" not in st.session_state:
+        st.session_state.selected_page = "Overview"
+
+    for item in menu_items:
+        if st.button(
+            item,
+            key=f"menu_{item}",
+            use_container_width=True
+        ):
+            st.session_state.selected_page = item
+
+    page = st.session_state.selected_page
 
     st.markdown("---")
     st.caption("PartnerScout AI v1")
