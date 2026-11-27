@@ -783,7 +783,7 @@ elif page == "Outreach":
 
     <br><br>
 
-    <b>Subject:</b> Potential sponsored content partnership with Geonode
+    <b>Subject:</b> Potential sponsored content partnership
 
     <br><br>
 
@@ -791,8 +791,8 @@ elif page == "Outreach":
 
     Hi arstechnica.com team,<br><br>
 
-    I'm reaching out from Geonode to explore a potential content partnership.
-    Geonode helps businesses and developers access proxy infrastructure and web
+    I'm reaching out from our team to explore a potential content partnership.
+    We're looking for relevant audiences where practical, technical content could provide genuine value.
     data tools, and we're looking for relevant audiences where practical,
     technical content could provide genuine value.<br><br>
 
@@ -803,7 +803,7 @@ elif page == "Outreach":
     contact and the formats you currently offer?<br><br>
 
     Best,<br>
-    Geonode Growth Team
+    PartnerScout Growth Team
 
     </span>
 
