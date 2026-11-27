@@ -306,17 +306,23 @@ with st.sidebar:
     </div>
     """, unsafe_allow_html=True)
 
-    menu_items = [
-        "Overview",
-        "Discovery",
-        "Opportunities",
-        "Pipeline",
-        "Prospects",
-        "Pitches",
-        "Human Review",
-        "Outreach",
-        "Agent Health",
-        "Settings"
+    nav_groups = [
+        ("MAIN", [
+            "Overview",
+            "Discovery",
+            "Opportunities",
+            "Pipeline"
+        ]),
+        ("ACQUISITION", [
+            "Prospects",
+            "Pitches",
+            "Human Review",
+            "Outreach"
+        ]),
+        ("SYSTEM", [
+            "Agent Health",
+            "Settings"
+        ])
     ]
 
     if "selected_page" not in st.session_state:
@@ -324,50 +330,78 @@ with st.sidebar:
 
     st.markdown("""
     <style>
+
+    [data-testid="stSidebar"] .nav-section {
+        color: #6b7280;
+        font-size: 9px;
+        font-weight: 800;
+        letter-spacing: 1px;
+        margin: 18px 0 5px 4px;
+    }
+
+    [data-testid="stSidebar"] .nav-section:first-child {
+        margin-top: 0;
+    }
+
+    [data-testid="stSidebar"] div.stButton {
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
     [data-testid="stSidebar"] div.stButton > button {
         width: 100%;
-        border: none !important;
-        border-radius: 8px !important;
+        min-height: 32px !important;
+        height: 32px !important;
+        border: 0 !important;
+        border-radius: 6px !important;
         background: transparent !important;
-        color: #d1d5db !important;
+        color: #cbd5e1 !important;
         text-align: left !important;
-        font-size: 13px !important;
+        padding: 5px 10px !important;
+        margin: 1px 0 !important;
+        font-size: 12px !important;
         font-weight: 500 !important;
-        padding: 9px 12px !important;
-        margin: 2px 0 !important;
         box-shadow: none !important;
-        transition: all 0.15s ease !important;
     }
 
     [data-testid="stSidebar"] div.stButton > button:hover {
         background: #1f2937 !important;
         color: #ffffff !important;
-        border: none !important;
     }
 
     [data-testid="stSidebar"] div.stButton > button:focus {
         background: #1f2937 !important;
         color: #ffffff !important;
-        border: none !important;
+        border: 0 !important;
         box-shadow: none !important;
     }
 
     [data-testid="stSidebar"] div.stButton > button p {
         color: inherit !important;
-        font-size: 13px !important;
+        font-size: 12px !important;
         font-weight: 500 !important;
+        margin: 0 !important;
     }
+
     </style>
     """, unsafe_allow_html=True)
 
-    for item in menu_items:
-        if st.button(
-            item,
-            key=f"menu_{item}",
-            use_container_width=True
-        ):
-            st.session_state.selected_page = item
-            st.rerun()
+    for section, items in nav_groups:
+
+        st.markdown(
+            f'<div class="nav-section">{section}</div>',
+            unsafe_allow_html=True
+        )
+
+        for item in items:
+
+            if st.button(
+                item,
+                key=f"menu_{item}",
+                use_container_width=True
+            ):
+                st.session_state.selected_page = item
+                st.rerun()
 
     page = st.session_state.selected_page
 
