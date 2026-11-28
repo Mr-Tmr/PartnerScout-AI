@@ -973,13 +973,12 @@ elif page == "Agent Health":
 
     st.markdown('<div class="section">Operator Attention</div>', unsafe_allow_html=True)
 
-    attention = PARTNERSCOUT_OPERATING_STATE["operator_attention"]
     attention_cols = st.columns(3)
 
     attention_metrics = [
-        ("Pending Reviews", attention["pending_human_reviews"]),
-        ("Research Required", attention["research_required"]),
-        ("Approved", attention["approved"])
+        ("Pending Reviews", PARTNERSCOUT_OPERATING_STATE["pending_reviews"]),
+        ("Research Required", PARTNERSCOUT_OPERATING_STATE["research_required"]),
+        ("Approved", PARTNERSCOUT_OPERATING_STATE["approved"])
     ]
 
     for col, (label, value) in zip(attention_cols, attention_metrics):
