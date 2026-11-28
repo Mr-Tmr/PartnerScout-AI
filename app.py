@@ -104,7 +104,241 @@ st.set_page_config(
 # ============================================================
 
 st.markdown("""
-<style></style>
+<style>
+
+#MainMenu {visibility:hidden;}
+footer {visibility:hidden;}
+.stApp {
+    background:#f7f8fa;
+}
+
+.block-container {
+    padding:1.8rem 2.5rem 3rem 2.5rem;
+    max-width:1500px;
+}
+
+/* SIDEBAR */
+
+[data-testid="stSidebar"] {
+    background:#111827;
+}
+
+.brand {
+    padding:8px 5px 28px 5px;
+}
+
+.brand-title {
+    color:white;
+    font-size:25px;
+    font-weight:800;
+    letter-spacing:-1px;
+}
+
+.brand-sub {
+    color:#9ca3af;
+    font-size:12px;
+    margin-top:4px;
+}
+
+/* HEADER */
+
+.title {
+    font-size:31px;
+    font-weight:800;
+    color:#111827;
+    letter-spacing:-1px;
+}
+
+.subtitle {
+    color:#6b7280;
+    font-size:14px;
+    margin-top:5px;
+    margin-bottom:25px;
+}
+
+/* METRICS */
+
+.metric {
+    background:white;
+    border:1px solid #e5e7eb;
+    border-radius:14px;
+    padding:20px;
+    min-height:110px;
+}
+
+.metric-label {
+    color:#6b7280;
+    font-size:11px;
+    font-weight:700;
+    text-transform:uppercase;
+    letter-spacing:.6px;
+}
+
+.metric-value {
+    color:#111827;
+    font-size:30px;
+    font-weight:800;
+    margin-top:7px;
+}
+
+.metric-note {
+    color:#9ca3af;
+    font-size:12px;
+    margin-top:3px;
+}
+
+/* SECTIONS */
+
+.section {
+    font-size:18px;
+    font-weight:750;
+    color:#111827;
+    margin:30px 0 13px 0;
+}
+
+/* PIPELINE */
+
+.pipeline {
+    display:flex;
+    align-items:stretch;
+    gap:9px;
+}
+
+.pipeline-box {
+    flex:1;
+    background:white;
+    border:1px solid #e5e7eb;
+    border-radius:12px;
+    padding:16px 10px;
+    text-align:center;
+}
+
+.pipeline-num {
+    font-size:24px;
+    font-weight:800;
+    color:#111827;
+}
+
+.pipeline-label {
+    font-size:10px;
+    color:#6b7280;
+    font-weight:700;
+    margin-top:4px;
+}
+
+.arrow {
+    display:flex;
+    align-items:center;
+    color:#9ca3af;
+}
+
+/* CARDS */
+
+.card {
+    background:white;
+    border:1px solid #e5e7eb;
+    border-radius:13px;
+    padding:17px;
+    margin-bottom:9px;
+}
+
+.domain {
+    font-size:14px;
+    font-weight:750;
+    color:#111827;
+}
+
+.opp {
+    color:#6b7280;
+    font-size:12px;
+    margin-top:3px;
+}
+
+.score {
+    font-size:19px;
+    font-weight:800;
+    color:#111827;
+}
+
+/* BADGES */
+
+.p1 {
+    display:inline-block;
+    background:#fef2f2;
+    color:#b91c1c;
+    border:1px solid #fecaca;
+    border-radius:999px;
+    padding:3px 9px;
+    font-size:10px;
+    font-weight:800;
+}
+
+.p2 {
+    display:inline-block;
+    background:#fff7ed;
+    color:#c2410c;
+    border:1px solid #fed7aa;
+    border-radius:999px;
+    padding:3px 9px;
+    font-size:10px;
+    font-weight:800;
+}
+
+.ready {
+    display:inline-block;
+    background:#ecfdf5;
+    color:#047857;
+    border:1px solid #a7f3d0;
+    border-radius:999px;
+    padding:3px 9px;
+    font-size:10px;
+    font-weight:800;
+}
+
+.active {
+    display:inline-block;
+    background:#eff6ff;
+    color:#1d4ed8;
+    border:1px solid #bfdbfe;
+    border-radius:999px;
+    padding:3px 9px;
+    font-size:10px;
+    font-weight:800;
+}
+
+/* INFO */
+
+.info {
+    background:white;
+    border:1px solid #e5e7eb;
+    border-radius:14px;
+    padding:20px;
+}
+
+.agent {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:12px 0;
+    border-bottom:1px solid #f0f0f0;
+}
+
+.agent:last-child {
+    border-bottom:none;
+}
+
+.agent-name {
+    font-size:13px;
+    font-weight:650;
+    color:#374151;
+}
+
+.muted {
+    color:#9ca3af;
+    font-size:12px;
+}
+
+</style>
 """, unsafe_allow_html=True)
 
 # ============================================================
