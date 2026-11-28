@@ -421,16 +421,21 @@ with st.sidebar:
     st.markdown("""
     <style>
 
+    /* Keep sidebar navigation compact instead of distributing it vertically. */
+    [data-testid="stSidebarContent"] {
+        gap: 0 !important;
+    }
+
     [data-testid="stSidebar"] .nav-section {
         color: #6b7280;
         font-size: 10px;
         font-weight: 800;
         letter-spacing: 1px;
-        margin: 18px 0 5px 4px;
+        margin: 18px 0 5px 4px !important;
     }
 
     [data-testid="stSidebar"] .nav-section:first-child {
-        margin-top: 0;
+        margin-top: 0 !important;
     }
 
     [data-testid="stSidebar"] div.stButton {
