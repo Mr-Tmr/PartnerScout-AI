@@ -142,6 +142,10 @@ section[data-testid="stSidebar"] {
 
 /* HEADER */
 
+header {
+    background:transparent !important;
+}
+
 .title {
     font-size:31px;
     font-weight:800;
