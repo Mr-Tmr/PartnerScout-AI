@@ -119,8 +119,8 @@ footer {visibility:hidden;}
 
 /* SIDEBAR */
 
-[data-testid="stSidebar"] {
-    background:#111827;
+section[data-testid="stSidebar"] {
+    background:#111827 !important;
 }
 
 .brand {
