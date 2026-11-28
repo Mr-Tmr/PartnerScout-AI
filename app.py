@@ -421,11 +421,6 @@ with st.sidebar:
     st.markdown("""
     <style>
 
-    /* Keep sidebar navigation compact instead of distributing it vertically. */
-    [data-testid="stSidebarContent"] {
-        gap: 0 !important;
-    }
-
     [data-testid="stSidebar"] .nav-section {
         color: #6b7280;
         font-size: 10px;
