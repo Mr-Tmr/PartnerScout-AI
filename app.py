@@ -2,6 +2,96 @@
 import streamlit as st
 import pandas as pd
 
+
+# ============================================================================
+# PARTNERSCOUT AI — PHASE 2/3 OPERATING STATE
+# ============================================================================
+
+PARTNERSCOUT_AGENT_SKILLS = [
+    {
+        "name": "Partner Discovery",
+        "skill": "partner_discovery",
+        "purpose": "Find potential partnership entities and new discovery signals."
+    },
+    {
+        "name": "Opportunity Research",
+        "skill": "opportunity_research",
+        "purpose": "Determine whether a potential partner has a realistic partnership route."
+    },
+    {
+        "name": "Opportunity Detection",
+        "skill": "opportunity_detection",
+        "purpose": "Identify the specific partnership paths available for each entity."
+    },
+    {
+        "name": "Partner Prioritization",
+        "skill": "partner_prioritization",
+        "purpose": "Rank opportunities according to likely value and actionability."
+    },
+    {
+        "name": "Outreach Preparation",
+        "skill": "outreach_preparation",
+        "purpose": "Prepare partnership outreach for human review."
+    },
+    {
+        "name": "System Monitoring",
+        "skill": "system_monitoring",
+        "purpose": "Monitor the acquisition workflow and report what requires attention."
+    }
+]
+
+PARTNERSCOUT_OPERATING_STATE = {
+    "cycle": 1,
+    "status": "COMPLETED",
+    "entities": 933,
+    "opportunities": 2295,
+    "human_review": 16,
+    "p1": 6,
+    "approved": 1,
+    "outreach_ready": 1,
+    "pending_reviews": 15,
+    "research_required": 10
+}
+
+PARTNERSCOUT_SOURCE_COVERAGE = {
+    "active_sources": [
+        "Google News RSS",
+        "DEV Community",
+        "Hacker News",
+        "GitHub public sources",
+        "Existing partner/entity universe"
+    ],
+    "not_connected": [
+        "Affiliate Networks",
+        "Creator Marketplaces",
+        "Partner Marketplaces",
+        "CRM / Existing Partner Data",
+        "First-Party Partner Submissions"
+    ],
+    "mode": "PUBLIC_WEB_DISCOVERY"
+}
+
+PARTNERSCOUT_SYSTEM_REPORT = {
+    "system_gaps": [
+        "Current discovery is limited to publicly accessible sources.",
+        "Affiliate network connectors are not connected.",
+        "Creator marketplace connectors are not connected.",
+        "Partner marketplace connectors are not connected.",
+        "CRM / existing partner data is not connected.",
+        "First-party partner submission workflows are not connected."
+    ],
+    "next_actions": [
+        "Discover new partner signals.",
+        "Compare discoveries against the existing partner universe.",
+        "Identify new and changed partnership opportunities.",
+        "Refresh research where evidence is stale or incomplete.",
+        "Recalculate opportunity priorities.",
+        "Generate new outreach drafts where appropriate.",
+        "Report system gaps, failures and missing connectors."
+    ]
+}
+
+
 st.set_page_config(
     page_title="PartnerScout AI",
     page_icon="◈",
@@ -844,6 +934,101 @@ elif page == "Agent Health":
 # ============================================================
 # SETTINGS
 # ============================================================
+
+
+    # ============================================================
+    # PHASE 2/3 OPERATING MODEL
+    # ============================================================
+
+    st.markdown('<div class="section">Agent Skills</div>', unsafe_allow_html=True)
+
+    skills_html = '<div class="info">'
+
+    for skill in PARTNERSCOUT_AGENT_SKILLS:
+        skills_html += f"""
+        <div class="agent">
+            <span class="agent-name">{skill["name"]}</span>
+            <span class="ready">{skill["skill"]}</span>
+        </div>
+        <div style="padding:0 0 12px 0;color:#9ca3af;font-size:12px;">
+            {skill["purpose"]}
+        </div>
+        """
+
+    skills_html += "</div>"
+
+    st.markdown(skills_html, unsafe_allow_html=True)
+
+
+    st.markdown('<div class="section">Operating Cycle</div>', unsafe_allow_html=True)
+
+    cycle = PARTNERSCOUT_OPERATING_STATE
+
+    cycle_cols = st.columns(6)
+
+    cycle_metrics = [
+        ("Cycle", f'#{cycle["cycle"]}'),
+        ("Status", cycle["status"]),
+        ("Entities", f'{cycle["entities"]:,}'),
+        ("Opportunities", f'{cycle["opportunities"]:,}'),
+        ("Human Review", cycle["human_review"]),
+        ("Outreach Ready", cycle["outreach_ready"])
+    ]
+
+    for col, (label, value) in zip(cycle_cols, cycle_metrics):
+        with col:
+            st.metric(label, value)
+
+
+    st.markdown('<div class="section">Operator Attention</div>', unsafe_allow_html=True)
+
+    attention_cols = st.columns(3)
+
+    attention_metrics = [
+        ("Pending Reviews", cycle["pending_reviews"]),
+        ("Research Required", cycle["research_required"]),
+        ("Approved", cycle["approved"])
+    ]
+
+    for col, (label, value) in zip(attention_cols, attention_metrics):
+        with col:
+            st.metric(label, value)
+
+
+    st.markdown('<div class="section">Source Coverage</div>', unsafe_allow_html=True)
+
+    coverage = PARTNERSCOUT_SOURCE_COVERAGE
+
+    coverage_cols = st.columns(2)
+
+    with coverage_cols[0]:
+        st.markdown("**Active Sources**")
+        for source in coverage["active_sources"]:
+            st.write(f"-> {source}")
+
+    with coverage_cols[1]:
+        st.markdown("**Not Connected**")
+        for source in coverage["not_connected"]:
+            st.write(f"-> {source}")
+
+    st.caption(f'Discovery mode: {coverage["mode"]}')
+
+
+    st.markdown('<div class="section">System / Agent Report</div>', unsafe_allow_html=True)
+
+    report = PARTNERSCOUT_SYSTEM_REPORT
+
+    report_cols = st.columns(2)
+
+    with report_cols[0]:
+        st.markdown("**System Gaps**")
+        for gap in report["system_gaps"]:
+            st.warning(gap)
+
+    with report_cols[1]:
+        st.markdown("**Next Cycle**")
+        for action in report["next_actions"]:
+            st.write(f"-> {action}")
 
 elif page == "Settings":
 
