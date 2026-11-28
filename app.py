@@ -125,10 +125,6 @@ header {visibility:hidden;}
     background:#111827;
 }
 
-[data-testid="stSidebar"] * {
-    color:#d1d5db;
-}
-
 .brand {
     padding:8px 5px 28px 5px;
 }
