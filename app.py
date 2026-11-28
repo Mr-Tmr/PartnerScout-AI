@@ -942,23 +942,15 @@ elif page == "Agent Health":
 
     st.markdown('<div class="section">Agent Skills</div>', unsafe_allow_html=True)
 
-    skills_html = '<div class="info">'
-
     for skill in PARTNERSCOUT_AGENT_SKILLS:
-        skills_html += f"""
-        <div class="agent">
-            <span class="agent-name">{skill["name"]}</span>
-            <span class="ready">{skill["skill"]}</span>
-        </div>
-        <div style="padding:0 0 12px 0;color:#9ca3af;font-size:12px;">
-            {skill["purpose"]}
-        </div>
-        """
+        col1, col2 = st.columns([1, 3])
 
-    skills_html += "</div>"
+        with col1:
+            st.markdown(f"**{skill['name']}**")
 
-    st.markdown(skills_html, unsafe_allow_html=True)
-
+        with col2:
+            st.markdown(f"`{skill['skill']}`")
+            st.caption(skill["purpose"])
 
     st.markdown('<div class="section">Operating Cycle</div>', unsafe_allow_html=True)
 
@@ -979,56 +971,46 @@ elif page == "Agent Health":
         with col:
             st.metric(label, value)
 
-
     st.markdown('<div class="section">Operator Attention</div>', unsafe_allow_html=True)
 
+    attention = PARTNERSCOUT_OPERATING_STATE["operator_attention"]
     attention_cols = st.columns(3)
 
     attention_metrics = [
-        ("Pending Reviews", cycle["pending_reviews"]),
-        ("Research Required", cycle["research_required"]),
-        ("Approved", cycle["approved"])
+        ("Pending Reviews", attention["pending_human_reviews"]),
+        ("Research Required", attention["research_required"]),
+        ("Approved", attention["approved"])
     ]
 
     for col, (label, value) in zip(attention_cols, attention_metrics):
         with col:
             st.metric(label, value)
 
-
     st.markdown('<div class="section">Source Coverage</div>', unsafe_allow_html=True)
 
-    coverage = PARTNERSCOUT_SOURCE_COVERAGE
+    source_coverage = PARTNERSCOUT_SOURCE_COVERAGE
 
-    coverage_cols = st.columns(2)
+    st.markdown("**Active Sources:**")
+    for source in source_coverage["active_sources"]:
+        st.write(f"-> {source}")
 
-    with coverage_cols[0]:
-        st.markdown("**Active Sources**")
-        for source in coverage["active_sources"]:
-            st.write(f"-> {source}")
+    st.markdown("**Not Connected:**")
+    for source in source_coverage["not_connected"]:
+        st.write(f"-> {source}")
 
-    with coverage_cols[1]:
-        st.markdown("**Not Connected**")
-        for source in coverage["not_connected"]:
-            st.write(f"-> {source}")
-
-    st.caption(f'Discovery mode: {coverage["mode"]}')
-
+    st.caption(f'Discovery mode: {source_coverage["mode"]}')
 
     st.markdown('<div class="section">System / Agent Report</div>', unsafe_allow_html=True)
 
     report = PARTNERSCOUT_SYSTEM_REPORT
 
-    report_cols = st.columns(2)
+    st.markdown("**System Gaps:**")
+    for gap in report["system_gaps"]:
+        st.warning(gap)
 
-    with report_cols[0]:
-        st.markdown("**System Gaps**")
-        for gap in report["system_gaps"]:
-            st.warning(gap)
-
-    with report_cols[1]:
-        st.markdown("**Next Cycle**")
-        for action in report["next_actions"]:
-            st.write(f"-> {action}")
+    st.markdown("**Next Cycle:**")
+    for action in report["next_actions"]:
+        st.write(f"-> {action}")
 
 elif page == "Settings":
 
