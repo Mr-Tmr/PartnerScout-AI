@@ -871,24 +871,28 @@ elif page == "Outreach":
 
     <br><br>
 
-    <b>Subject:</b> Potential sponsored content partnership
+    <b>Subject:</b> Potential Geonode partnership with Ars Technica
 
     <br><br>
 
     <span class="muted">
 
-    Hi arstechnica.com team,<br><br>
+    Hi Ars Technica team,<br><br>
 
-    I'm reaching out from our team to explore a potential content partnership.
-    We're looking for relevant audiences where practical, technical content could provide genuine value.
-    data tools, and we're looking for relevant audiences where practical,
-    technical content could provide genuine value.<br><br>
+    I've been looking at Ars Technica's coverage of technical products, software
+    and infrastructure, and thought there could be a relevant fit with Geonode's
+    proxy and web-data infrastructure.<br><br>
 
-    I'd like to explore whether arstechnica.com offers sponsored content,
-    advertising, sponsorships, or other paid partnership formats that could be a fit.<br><br>
+    Geonode supports workflows involving web data collection, automation and
+    technical data access, so I'd be interested in exploring whether there is a
+    useful way to introduce the platform to your technically focused audience.<br><br>
 
-    If so, could you point me to the appropriate partnership or advertising
-    contact and the formats you currently offer?<br><br>
+    If Ars Technica considers sponsored technical content, advertising,
+    sponsorships or other relevant commercial partnerships, I'd be happy to share
+    more about Geonode and understand what formats you currently offer.<br><br>
+
+    Could you point me towards the appropriate partnerships or advertising
+    contact?<br><br>
 
     Best,<br>
     PartnerScout Growth Team
